@@ -1,0 +1,8 @@
+# Optional vector databases. ChromaDB, the default, is already in requirements.txt.
+# Install all:  pip install -r requirements-vectordbs.txt
+#          or:  python scripts/setup_vectordbs.py --all   (installs and self-tests each store)
+# Each one is imported lazily in workspaces/vector_dbs.py, so the app runs without them.
+faiss-cpu>=1.8
+lancedb>=0.13
+sqlite-vec>=0.1.6
+qdrant-client>=1.12

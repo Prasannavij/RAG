@@ -1,26 +1,79 @@
+# ---------------------------------------------------------------
+# RAGForge .gitignore
+# User data (uploaded documents, vector databases, chat logs) and
+# secrets must never be committed.
+# ---------------------------------------------------------------
+
 # Python
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
 
 # Virtual environments
 .venv/
 venv/
+env/
+ENV/
 
-# Environment variables
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
-# Generated vector database
+# Frontend (Node / Vite)
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Uploaded documents and everything built from them
+# (documents/uploads/<id>/ holds the original file, parsed.json,
+#  manifest.json, chat.jsonl, eval/ and vector_db/)
+documents/uploads/
+documents/*
+!documents/.gitkeep
+
+# App data directory (legacy workspaces, per-document Chroma stores)
+data/
+
+# Vector databases created by the CLI or any local store
 chroma_db/
+vector_db/
+*.sqlite3
+*.faiss
+*.lance/
+qdrant_storage/
 
-# IDE
+# Chat transcripts and logs
+*.jsonl
+logs/
+*.log
+
+# IDE / editor
 .vscode/
 .idea/
+*.swp
+*.swo
+.claude/
 
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini

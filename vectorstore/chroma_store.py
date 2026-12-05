@@ -1,5 +1,5 @@
 import chromadb
-import uuid
+import hashlib
 
 from config.settings import CHROMA_DIR, COLLECTION_NAME
 
@@ -23,12 +23,26 @@ def store_documents(chunks, embeddings):
     if not chunks:
         return
 
-    ids = [
-        str(uuid.uuid4())
-        for _ in chunks
-    ]
+    sources = {
+        item["metadata"].get("file_name") or item["metadata"].get("source")
+        for item in chunks
+        if item["metadata"].get("file_name") or item["metadata"].get("source")
+    }
+    for source in sources:
+        collection.delete(where={"source": source})
 
-    collection.add(
+    ids = []
+    for item in chunks:
+        metadata = item["metadata"]
+        identity = (
+            f'{metadata.get("document_id", metadata.get("source", ""))}|'
+            f'{metadata.get("page", "")}|'
+            f'{metadata.get("chunk_index", metadata.get("chunk_id", ""))}|'
+            f'{item["text"]}'
+        )
+        ids.append(hashlib.sha256(identity.encode("utf-8")).hexdigest())
+
+    collection.upsert(
         ids=ids,
 
         documents=[
@@ -39,7 +53,11 @@ def store_documents(chunks, embeddings):
         embeddings=embeddings,
 
         metadatas=[
-            item["metadata"]
+            {
+                **item["metadata"],
+                "file_name": item["metadata"].get("file_name") or item["metadata"].get("source"),
+                "chunk_index": item["metadata"].get("chunk_index", item["metadata"].get("chunk_id", 0)),
+            }
             for item in chunks
         ]
     )

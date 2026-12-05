@@ -1,6 +1,23 @@
-ollama
-chromadb
-pymupdf
-sentence-transformers
-numpy
-python-dotenv
+# RAGForge core runtime dependencies (Python 3.10+; developed on 3.13).
+# Install:  pip install -r requirements.txt
+# Optional vector databases (FAISS, LanceDB, sqlite-vec, Qdrant) live in requirements-vectordbs.txt.
+# Models are served by Ollama (https://ollama.com), which is installed separately.
+
+# API server
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+python-multipart>=0.0.9      # file uploads (UploadFile)
+
+# LLM + embeddings
+ollama>=0.4
+sentence-transformers>=3.0   # cross-encoder reranker (retrieval/reranker.py)
+numpy>=1.26
+
+# Default vector database
+chromadb>=0.5
+
+# Document loaders
+pymupdf>=1.24                # PDF (imported as fitz / pymupdf)
+python-docx>=1.1             # DOCX
+beautifulsoup4>=4.12         # HTML

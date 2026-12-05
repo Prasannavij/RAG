@@ -1,0 +1,20 @@
+{
+  "_comment": "Curated small Ollama models for local RAG. Sizes are approximate download sizes. Used by scripts/setup_models.py and GET /api/models.",
+  "llm": [
+    {"name": "gemma3:1b", "family": "Gemma 3", "params": "1B", "approx_size_gb": 0.8, "profiles": ["minimal", "recommended", "all"], "notes": "Fastest. Good for quick tests on CPU."},
+    {"name": "gemma3:4b", "family": "Gemma 3", "params": "4B", "approx_size_gb": 3.3, "profiles": ["recommended", "all"], "notes": "Best quality of the small Gemma models."},
+    {"name": "qwen3:1.7b", "family": "Qwen 3", "params": "1.7B", "approx_size_gb": 1.4, "profiles": ["recommended", "all"], "notes": "Thinking model. The app turns thinking off for RAG answers."},
+    {"name": "qwen3:4b", "family": "Qwen 3", "params": "4B", "approx_size_gb": 2.5, "profiles": ["all"], "notes": "Strong reasoning for its size."},
+    {"name": "llama3.2:1b", "family": "Llama 3.2", "params": "1B", "approx_size_gb": 1.3, "profiles": ["all"], "notes": "Small and fast."},
+    {"name": "llama3.2:3b", "family": "Llama 3.2", "params": "3B", "approx_size_gb": 2.0, "profiles": ["recommended", "all"], "notes": "Good instruction following."},
+    {"name": "phi4-mini", "family": "Phi-4 mini", "params": "3.8B", "approx_size_gb": 2.5, "profiles": ["all"], "notes": "Good at reasoning and maths."}
+  ],
+  "embedding": [
+    {"name": "nomic-embed-text", "family": "Nomic", "params": "137M", "dimensions": 768, "context_tokens": 8192, "approx_size_gb": 0.27, "profiles": ["minimal", "recommended", "all"], "document_prefix": "search_document: ", "query_prefix": "search_query: ", "notes": "Solid default, long context."},
+    {"name": "all-minilm", "family": "MiniLM", "params": "23M", "dimensions": 384, "context_tokens": 256, "approx_size_gb": 0.05, "profiles": ["recommended", "all"], "document_prefix": "", "query_prefix": "", "notes": "Tiny and very fast. Keep chunks under about 1000 characters."},
+    {"name": "mxbai-embed-large", "family": "mixedbread", "params": "335M", "dimensions": 1024, "context_tokens": 512, "approx_size_gb": 0.67, "profiles": ["recommended", "all"], "document_prefix": "", "query_prefix": "Represent this sentence for searching relevant passages: ", "notes": "High retrieval quality for English."},
+    {"name": "bge-m3", "family": "BGE", "params": "567M", "dimensions": 1024, "context_tokens": 8192, "approx_size_gb": 1.2, "profiles": ["all"], "document_prefix": "", "query_prefix": "", "notes": "Multilingual, long context."},
+    {"name": "snowflake-arctic-embed", "family": "Snowflake Arctic", "params": "335M", "dimensions": 1024, "context_tokens": 512, "approx_size_gb": 0.67, "profiles": ["all"], "document_prefix": "", "query_prefix": "Represent this sentence for searching relevant passages: ", "notes": "Retrieval-tuned English model."},
+    {"name": "embeddinggemma", "family": "EmbeddingGemma", "params": "300M", "dimensions": 768, "context_tokens": 2048, "approx_size_gb": 0.62, "profiles": ["all"], "document_prefix": "title: none | text: ", "query_prefix": "task: search result | query: ", "notes": "Google's small multilingual embedder."}
+  ]
+}
