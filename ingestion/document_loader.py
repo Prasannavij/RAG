@@ -1,10 +1,16 @@
 import fitz
 from pathlib import Path
 
+from document_identity import document_id_for, sha256_file
+
 
 def load_pdf(file_path):
 
     documents = []
+    file_path = Path(file_path)
+    file_hash = sha256_file(file_path)
+    file_name = file_path.name
+    document_id = document_id_for(file_hash, file_name)
 
     pdf = fitz.open(file_path)
 
@@ -17,8 +23,11 @@ def load_pdf(file_path):
             documents.append({
                 "text": text,
                 "metadata": {
-                    "source": Path(file_path).name,
-                    "page": page_number + 1
+                    "source": file_name,
+                    "file_name": file_name,
+                    "file_hash": file_hash,
+                    "document_id": document_id,
+                    "page": page_number + 1,
                 }
             })
 

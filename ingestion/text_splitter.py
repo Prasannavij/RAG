@@ -100,7 +100,8 @@ def create_chunks(documents):
                 "text": chunk,
                 "metadata": {
                     **document["metadata"],
-                    "chunk_id": index
+                    "chunk_id": index,
+                    "chunk_index": index,
                 }
             })
 
